@@ -43,7 +43,8 @@ def get_image_link(breed):
 def create_folder(folder_name):
     if folder_exists(folder_name):
         print(f"\nПапка '{folder_name}' уже существует на Яндекс.Диске.")
-        choice = input("Хотите продолжить загрузку в существующую папку? (y/n): ").strip().lower()
+        choice = input("Хотите продолжить загрузку в существующую папку?\n"
+                       "(y/n): ").strip().lower()
 
         if choice not in ['y', 'yes', 'д', 'да']:
             print("Операция отменена пользователем.")
@@ -69,7 +70,8 @@ def create_folder(folder_name):
             print(f"Папка '{folder_name}' уже существует.")
             return True
         else:
-            print(f"Ошибка при создании папки: {response.status_code} - {response.text}")
+            print("Ошибка при создании папки:\n "
+                  f"{response.status_code} - {response.text}")
             return False
     except requests.exceptions.RequestException as e:
         print(f"Ошибка соединения при создании папки: {e}")
@@ -115,7 +117,8 @@ def save_images(link, folder_name, file_name):
             print(f"Превышен лимит запросов для файла {file_name}")
             return False
         else:
-            print(f"Ошибка при сохранении {file_name}: {response.status_code} - {response.text}")
+            print(f"Ошибка при сохранении {file_name}:\n "
+                  f"{response.status_code} - {response.text}")
             return False
     except requests.exceptions.RequestException as e:
         print(f"Не удалось сохранить файл {file_name}: {e}")
